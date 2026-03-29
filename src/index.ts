@@ -34,6 +34,15 @@ app.get(
   }),
   context => context.json({ status: 'ok', service: 'core-api-gateway' })
 );
+
+app.get('/reset-password', context => {
+  const token = context.req.query('token') || '';
+  const authClientUrl =
+    context.env.AUTH_SERVICE_URL || 'https://auth.crowai.dev';
+  return context.redirect(
+    `${authClientUrl}/reset-password?token=${encodeURIComponent(token)}`
+  );
+});
 app.get(
   '/health',
   cache({
