@@ -1,6 +1,6 @@
 import type { Environment } from '../types';
 import ky from 'ky';
-import { SERVICES } from '../constants';
+import { ServicePath, SERVICES } from '../constants';
 import { logger } from './logger';
 
 interface TokenResponse {
