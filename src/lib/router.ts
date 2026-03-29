@@ -101,7 +101,12 @@ export const forwardRequest = async (
     request.method
   );
 
-  if (authenticationToken) {
+  if (preserveSetCookie) {
+    const originalAuth = request.headers.get('Authorization');
+    if (originalAuth) {
+      headers.set('Authorization', originalAuth);
+    }
+  } else if (authenticationToken) {
     headers.set('Authorization', `Bearer ${authenticationToken}`);
   }
 

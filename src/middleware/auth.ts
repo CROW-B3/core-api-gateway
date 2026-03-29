@@ -1,10 +1,6 @@
 import type { Context, Next } from 'hono';
 import type { Environment } from '../types';
-import {
-  createAnonymousSession,
-  fetchOrganizationIdFromSession,
-  fetchTokenFromSession,
-} from '../lib/auth';
+import { createAnonymousSession, fetchTokenFromSession } from '../lib/auth';
 import { findServiceByPath } from '../lib/router';
 import { extractClientIpAddressFromRequest } from '../lib/utils';
 
@@ -61,6 +57,18 @@ const isPublicPathOverride = (path: string): boolean =>
   PUBLIC_PATH_OVERRIDES.some(pattern => pattern.test(path));
 
 export async function authenticateRequestMiddleware(
+  context: Context<{ Bindings: Environment }>,
+  next: Next
+) {
+  try {
+    return await executeAuthMiddleware(context, next);
+  } catch (authError) {
+    console.error('Auth middleware crash:', authError);
+    return next();
+  }
+}
+
+async function executeAuthMiddleware(
   context: Context<{ Bindings: Environment }>,
   next: Next
 ) {
