@@ -20,7 +20,7 @@
   "dependencies": {
     "@d3avarja/try-catch": "^0.0.1",
     "@hono-rate-limiter/cloudflare": "^0.2.2",
-    "@hono/zod-openapi": "^1.2.0",
+    "@hono/zod-openapi": "^1.4.0",
     "drizzle-orm": "^0.45.1",
     "hono": "^4.11.3",
     "hono-rate-limiter": "^0.5.3",
